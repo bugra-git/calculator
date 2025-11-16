@@ -63,3 +63,15 @@ function selectOperator(item) {
         } 
     })
 }
+
+cleanAll.addEventListener("click",() => {
+    stored = undefined;
+    currentNumber.textContent = "0";
+    memory.textContent = "*5318008*";
+})
+
+cleanLast.addEventListener("click",() => {
+    if (!(currentNumber.textContent === "0")) {
+        currentNumber.textContent = currentNumber.textContent.slice(0,-1)
+    }
+})
