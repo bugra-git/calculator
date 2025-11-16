@@ -13,3 +13,53 @@ function multiply(a,b) {
 function divide(a,b) {
     return a/b;
 };
+
+function operate(operator,num1,num2) {
+    switch (operator) {
+        case "+":
+            return add(num1,num2);
+        case "-":
+            return substract(num1,num2);
+        case "*":
+            return multiply(num1,num2);
+        case "/":
+            return divide(num1,num2);
+    }
+}
+
+const dig = document.querySelectorAll(".digit");
+const oper = document.querySelectorAll(".operator");
+let stored;
+
+dig.forEach(addDigit);
+oper.forEach(selectOperator);
+
+returner.addEventListener("click",() => {
+        stored.push(+currentNumber.textContent);
+        currentNumber.textContent = operate(stored[1],stored[0],stored[2]);
+        memory.textContent = stored[0] + " " + stored[1] + " " + stored[2] + " " + "=";
+    });
+
+function addDigit(item) {
+    item.addEventListener("click",() => {
+        if (currentNumber.textContent === "0"&&!(item.textContent === ".")) {
+             currentNumber.textContent = item.textContent;
+        } else {
+            currentNumber.textContent = currentNumber.textContent + item.textContent;
+        };
+    })
+};
+
+function selectOperator(item) {
+    item.addEventListener("click",() => {
+        if (memory.textContent === "*5318008*" || stored[2]) {
+            stored = [(+currentNumber.textContent), (item.textContent)]; 
+            currentNumber.textContent = "0";
+            memory.textContent = stored[0] + " " + stored[1];
+        } else {
+            stored = [operate(stored[1],stored[0],+currentNumber.textContent),(item.textContent)];
+            currentNumber.textContent = "0";
+            memory.textContent = stored[0] + " " + stored[1]; 
+        } 
+    })
+}
