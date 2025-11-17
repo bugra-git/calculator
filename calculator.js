@@ -43,7 +43,7 @@ returner.addEventListener("click",() => {
         stored = [];
         shouldResetDisplay = true;
     }
-    if (currentNumber.textContent === "Infinity") {
+    if (!isFinite(Number(currentNumber.textContent))) {
         stored = [];
         currentNumber.textContent = "0";
         memory.textContent = "Didn't your parents teach you not to divide by zero";
