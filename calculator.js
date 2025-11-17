@@ -63,7 +63,7 @@ function addDigit(item) {
 
 function selectOperator(item) {
     item.addEventListener("click",() => {
-        if (memory.textContent === "*5318008*" || memory.textContent === "Didn't your parents teach you not to divide by zero" || stored[2]) {
+        if (memory.textContent === "*5318008*" || memory.textContent === "Didn't your parents teach you not to divide by zero" || stored.length === 0) {
             stored = [(+currentNumber.textContent), (item.textContent)]; 
             shouldResetDisplay = false;
             currentNumber.textContent = "0";
@@ -81,6 +81,7 @@ cleanAll.addEventListener("click",() => {
     stored = [];
     currentNumber.textContent = "0";
     memory.textContent = "*5318008*";
+    shouldResetDisplay = false;
 })
 
 cleanLast.addEventListener("click",() => {
