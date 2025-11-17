@@ -29,31 +29,33 @@ function operate(operator,num1,num2) {
 
 const dig = document.querySelectorAll(".digit");
 const oper = document.querySelectorAll(".operator");
-let stored;
+let stored = [];
 
 dig.forEach(addDigit);
 oper.forEach(selectOperator);
 
 returner.addEventListener("click",() => {
+    if (stored.length > 0) {
         stored.push(+currentNumber.textContent);
         currentNumber.textContent = operate(stored[1],stored[0],stored[2]);
         memory.textContent = stored[0] + " " + stored[1] + " " + stored[2] + " " + "=";
-        if (currentNumber.textContent === "Infinity") {
-            stored = undefined;
-            currentNumber.textContent = "0";
-            memory.textContent = "Didn't your parents teach you not to divide by zero";
-        }
-    });
+    }
+    if (currentNumber.textContent === "Infinity") {
+        stored = [];
+        currentNumber.textContent = "0";
+        memory.textContent = "Didn't your parents teach you not to divide by zero";
+    }
+});
 
 function addDigit(item) {
     item.addEventListener("click",() => {
-        if (currentNumber.textContent === "0"&&!(item.textContent === ".")) {
-             currentNumber.textContent = item.textContent;
-        } else {
+        if ((currentNumber.textContent === "0") || (stored.length >= 3)) {
+            (item.textContent === ".") ? currentNumber.textContent = "0." : currentNumber.textContent = item.textContent;
+        } else if (!(item.textContent === "." && currentNumber.textContent.includes("."))) {
             currentNumber.textContent = currentNumber.textContent + item.textContent;
-        };
+        }
     })
-};
+}
 
 function selectOperator(item) {
     item.addEventListener("click",() => {
@@ -70,7 +72,7 @@ function selectOperator(item) {
 }
 
 cleanAll.addEventListener("click",() => {
-    stored = undefined;
+    stored = [];
     currentNumber.textContent = "0";
     memory.textContent = "*5318008*";
 })
