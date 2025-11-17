@@ -77,6 +77,8 @@ cleanAll.addEventListener("click",() => {
 
 cleanLast.addEventListener("click",() => {
     if (!(currentNumber.textContent === "0")) {
-        currentNumber.textContent = currentNumber.textContent.slice(0,-1)
+        if (!(currentNumber.textContent.length === 1)) {
+            currentNumber.textContent = currentNumber.textContent.slice(0,-1)
+        } else currentNumber.textContent = "0";
     }
-})
+});
