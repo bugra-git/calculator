@@ -2,7 +2,7 @@ function add(a,b) {
 	return a+b;
 };
 
-function substract(a,b) {
+function subtract(a,b) {
 	return a-b;
 };
 
@@ -11,7 +11,7 @@ function multiply(a,b) {
 };
 
 function divide(a,b) {
-    return a/b;
+    return a / b;
 };
 
 function operate(operator,num1,num2) {
@@ -19,7 +19,7 @@ function operate(operator,num1,num2) {
         case "+":
             return add(num1,num2);
         case "-":
-            return substract(num1,num2);
+            return subtract(num1,num2);
         case "*":
             return multiply(num1,num2);
         case "/":
@@ -30,6 +30,7 @@ function operate(operator,num1,num2) {
 const dig = document.querySelectorAll(".digit");
 const oper = document.querySelectorAll(".operator");
 let stored = [];
+let shouldResetDisplay = false;
 
 dig.forEach(addDigit);
 oper.forEach(selectOperator);
@@ -39,6 +40,8 @@ returner.addEventListener("click",() => {
         stored.push(+currentNumber.textContent);
         currentNumber.textContent = operate(stored[1],stored[0],stored[2]);
         memory.textContent = stored[0] + " " + stored[1] + " " + stored[2] + " " + "=";
+        stored = [];
+        shouldResetDisplay = true;
     }
     if (currentNumber.textContent === "Infinity") {
         stored = [];
@@ -49,8 +52,9 @@ returner.addEventListener("click",() => {
 
 function addDigit(item) {
     item.addEventListener("click",() => {
-        if ((currentNumber.textContent === "0") || (stored.length >= 3)) {
+        if ((currentNumber.textContent === "0") || shouldResetDisplay) {
             (item.textContent === ".") ? currentNumber.textContent = "0." : currentNumber.textContent = item.textContent;
+            shouldResetDisplay = false;
         } else if (!(item.textContent === "." && currentNumber.textContent.includes("."))) {
             currentNumber.textContent = currentNumber.textContent + item.textContent;
         }
@@ -61,10 +65,12 @@ function selectOperator(item) {
     item.addEventListener("click",() => {
         if (memory.textContent === "*5318008*" || memory.textContent === "Didn't your parents teach you not to divide by zero" || stored[2]) {
             stored = [(+currentNumber.textContent), (item.textContent)]; 
+            shouldResetDisplay = false;
             currentNumber.textContent = "0";
             memory.textContent = stored[0] + " " + stored[1];
         } else {
             stored = [operate(stored[1],stored[0],+currentNumber.textContent),(item.textContent)];
+            shouldResetDisplay = false;
             currentNumber.textContent = "0";
             memory.textContent = stored[0] + " " + stored[1]; 
         } 
