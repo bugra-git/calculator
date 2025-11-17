@@ -38,6 +38,11 @@ returner.addEventListener("click",() => {
         stored.push(+currentNumber.textContent);
         currentNumber.textContent = operate(stored[1],stored[0],stored[2]);
         memory.textContent = stored[0] + " " + stored[1] + " " + stored[2] + " " + "=";
+        if (currentNumber.textContent === "Infinity") {
+            stored = undefined;
+            currentNumber.textContent = "0";
+            memory.textContent = "Didn't your parents teach you not to divide by zero";
+        }
     });
 
 function addDigit(item) {
@@ -52,7 +57,7 @@ function addDigit(item) {
 
 function selectOperator(item) {
     item.addEventListener("click",() => {
-        if (memory.textContent === "*5318008*" || stored[2]) {
+        if (memory.textContent === "*5318008*" || memory.textContent === "Didn't your parents teach you not to divide by zero" || stored[2]) {
             stored = [(+currentNumber.textContent), (item.textContent)]; 
             currentNumber.textContent = "0";
             memory.textContent = stored[0] + " " + stored[1];
